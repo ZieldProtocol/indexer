@@ -1,0 +1,11 @@
+{
+  "base-sepolia": {
+    "MultiProtocolCDP": {
+      "address": "0x7928f54d9B05d50F5B0e7faC884A62e9302abe95",
+      "startBlock": 32708885
+    },
+    "VaultRegistry": {
+      "address": "0x6cCF953aA3Cd41BE2013D86797671c21D1BF34AF"
+    }
+  }
+}

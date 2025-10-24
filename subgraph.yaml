@@ -1,0 +1,76 @@
+specVersion: 1.3.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: MultiProtocolCDP
+    network: base-sepolia
+    source:
+      address: "0x7928f54d9B05d50F5B0e7faC884A62e9302abe95"
+      abi: MultiProtocolCDP
+      startBlock: 32708885
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - Borrowed
+        - CollateralDeposited
+        - CollateralWithdrawn
+        - Liquidated
+        - OwnershipTransferred
+        - Repaid
+        - ZieldTokenCreated
+      abis:
+        - name: MultiProtocolCDP
+          file: ./abis/MultiProtocolCDP.json
+      eventHandlers:
+        - event: Borrowed(indexed address,uint256,uint256)
+          handler: handleBorrowed
+        - event: CollateralDeposited(indexed address,indexed address,uint256,string)
+          handler: handleCollateralDeposited
+        - event: CollateralWithdrawn(indexed address,indexed address,uint256)
+          handler: handleCollateralWithdrawn
+        - event: Liquidated(indexed address,indexed address,uint256,uint256)
+          handler: handleLiquidated
+        - event: OwnershipTransferred(indexed address,indexed address)
+          handler: handleOwnershipTransferred
+        - event: Repaid(indexed address,uint256,uint256)
+          handler: handleRepaid
+        - event: ZieldTokenCreated(indexed address,indexed address,string)
+          handler: handleZieldTokenCreated
+      file: ./src/multi-protocol-cdp.ts
+  - kind: ethereum
+    name: VaultRegistry
+    network: base-sepolia
+    source:
+      address: "0x6cCF953aA3Cd41BE2013D86797671c21D1BF34AF"
+      abi: VaultRegistry
+      startBlock: 32708885
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - AdapterRegistered
+        - AdapterRemoved
+        - VaultRegistryOwnershipTransferred
+        - TokenRemoved
+        - TokenWhitelisted
+      abis:
+        - name: VaultRegistry
+          file: ./abis/VaultRegistry.json
+      eventHandlers:
+        - event: AdapterRegistered(indexed string,indexed address)
+          handler: handleAdapterRegistered
+        - event: AdapterRemoved(indexed string)
+          handler: handleAdapterRemoved
+        - event: OwnershipTransferred(indexed address,indexed address)
+          handler: handleOwnershipTransferred
+        - event: TokenRemoved(indexed address)
+          handler: handleTokenRemoved
+        - event: TokenWhitelisted(indexed address,string)
+          handler: handleTokenWhitelisted
+      file: ./src/vault-registry.ts
